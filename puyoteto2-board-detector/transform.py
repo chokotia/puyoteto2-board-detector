@@ -60,3 +60,12 @@ def get_test_transform():
         transforms.Resize((224, 224)),
         transforms.ToTensor()
     ])
+
+
+def get_visualize_dataset_transform():
+    return transforms.Compose([
+        transforms.RandomHorizontalFlip(p=0.5),                # 左右反転（上下は禁止）
+        transforms.ColorJitter(0.2, 0.2, 0.2, 0.00),            # 明るさ/コントラスト/彩度/色相
+        RandomWhiteLineNoise(p=0.3),
+        RandomWhiteSpotNoise(p=0.3)
+    ])
